@@ -79,6 +79,15 @@ h1{margin:0;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.5px}
 <div><small>Round low YES / NO</small><b id="elo">—</b></div>
 </div>
 <div class="note" id="ewhy"></div>
+<div class="sec" id="fclab">15-minute forecast</div>
+<div class="strip">
+<div><small>Calm / sideways</small><b id="fp0">—</b></div>
+<div><small>Volatile / choppy</small><b id="fp1">—</b></div>
+<div><small>Directional</small><b id="fp2">—</b></div>
+<div><small>Forecast freshness</small><b id="fq">—</b></div>
+<div><small>Model vs baseline</small><b id="fm" style="font-size:16px">Training…</b></div>
+</div>
+<div class="note" id="fnote"></div>
 <div class="sec" id="mlab">Market measurements</div>
 <div class="strip">
 <div><small>Volatility (15m-equiv)</small><b id="vol">—</b></div>
@@ -88,6 +97,15 @@ h1{margin:0;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.5px}
 <div><small>Calmness score</small><b id="score">—</b></div>
 </div>
 <div class="note" id="micro"></div>
+<div class="sec" id="lglab">Signal track record</div>
+<div class="strip">
+<div><small>SAFE signals breached 30¢</small><b id="lg0">—</b></div>
+<div><small>CAUTION signals breached</small><b id="lg1">—</b></div>
+<div><small>NO ENTRY signals breached</small><b id="lg2">—</b></div>
+<div><small>Rounds logged</small><b id="lgn">0</b></div>
+<div><small>Log</small><button class="tab" id="lgclr" style="padding:6px 12px;font-size:13px;margin-top:6px">Clear</button></div>
+</div>
+<div class="note" id="lgnote"></div>
 <div class="note">Live data only. Binance BTCUSDT/ETHUSDT trades and Polymarket 15-minute Up/Down order books, streamed from your browser. Every round (UTC :00/:15/:30/:45) the window resets, the new market is looked up and the strike is re-read. If a feed fails, the status above shows it and the readings go UNRELIABLE; nothing is simulated or filled in. The strike is Binance's price at round start; Polymarket settles on its own reference (Chainlink), so treat distance-to-strike as an estimate. Observation tool only; it places no orders and cannot guarantee a side stays above 30¢.</div>
 </main>
 <script>
@@ -114,7 +132,7 @@ for(const s of ['BTC','ETH']){
 function initRound(){
  st=curSt();
  for(const s in A){const a=A[s];
-  Object.assign(a,{px:[],u:[],d:[],lt:0,strike:null,bf:false,mk:null,bk:{},minU:1,minD:1,maxU:0,maxD:0,minUt:0,minDt:0,maxSp:0,res:null});
+  Object.assign(a,{px:[],u:[],d:[],lt:0,strike:null,bf:false,mk:null,bk:{},minU:1,minD:1,maxU:0,maxD:0,minUt:0,minDt:0,maxSp:0,res:null,sig:{}});
   a.ps.setData([]);a.ys.setData([]);backfill(a)}
 }
 async function backfill(a){
@@ -217,16 +235,68 @@ function analyze(a,now){
   const blk=[],cau=[];
   if(R.st==='VOLATILE')blk.push('market volatile');if(Math.abs(R.z)>ZMAX)blk.push('spot too far from strike ('+R.z.toFixed(2)+'σ)');
   if(cm<=WARN)blk.push('a side is at '+c1(cm));if(R.tl<MINLEFT)blk.push('under '+MINLEFT+'s left');
-  if(R.st==='TRANSITIONING')cau.push('conditions changing');if(Math.abs(R.z)>ZSAFE)cau.push('spot drifting from strike ('+R.z.toFixed(2)+'σ)');if(cm<.4)cau.push('a side is under 40¢');
+  if(R.st==='TRANSITIONING')cau.push('conditions changing');if(Math.abs(R.z)>ZSAFE)cau.push('spot drifting from strike ('+R.z.toFixed(2)+'σ)');if(cm<.4)cau.push('a side is under 40¢');if(a.fc&&a.fc.p[0]<.5)cau.push('forecast calm only '+Math.round(a.fc.p[0]*100)+'%');
   R.vd=blk.length?'NO ENTRY':cau.length?'CAUTION':'SAFE';why.push(...(blk.length?blk:cau));
  }
  R.vwhy=why;return R;
 }
+// ---- 15-minute forecast: multinomial logistic regression trained in-browser on Binance 1m history ----
+const FC={},pct=(x,q)=>[...x].sort((a,b)=>a-b)[Math.floor(q*(x.length-1))];
+const soft=z=>{const m=Math.max(...z),e=z.map(x=>Math.exp(x-m)),s=e.reduce((a,b)=>a+b);return e.map(x=>x/s)};
+async function kl(sym,lim,end){const r=await fetch('https://api.binance.com/api/v3/klines?symbol='+sym+'USDT&interval=1m&limit='+lim+(end?'&endTime='+end:''));const j=await r.json();if(!Array.isArray(j))throw 0;return j}
+const toK=rows=>({c:rows.map(x=>+x[4]),v:rows.map(x=>+x[5]),tb:rows.map(x=>+x[9])});
+function feats(k,i){
+ const w=n=>{let s=0,pa=0;for(let j=i-n+1;j<=i;j++){const r=Math.log(k.c[j]/k.c[j-1]);s+=r*r;pa+=Math.abs(k.c[j]-k.c[j-1])}return{s:Math.sqrt(s/n)+1e-9,er:pa?Math.abs(k.c[i]-k.c[i-n])/pa:0}};
+ const a=w(5),b=w(15),c=w(60);let v=0,tb=0,v6=0;for(let j=i-14;j<=i;j++){v+=k.v[j];tb+=k.tb[j]}for(let j=i-59;j<=i;j++)v6+=k.v[j];
+ return[Math.log(a.s),Math.log(b.s),Math.log(c.s),a.er,b.er,v?(2*tb-v)/v:0,Math.log((v/15+1e-9)/(v6/60+1e-9))]}
+function fut(k,i){let s=0,pa=0;for(let j=i+1;j<=i+15;j++){const r=Math.log(k.c[j]/k.c[j-1]);s+=r*r;pa+=Math.abs(k.c[j]-k.c[j-1])}return{rv:Math.sqrt(s),er:pa?Math.abs(k.c[i+15]-k.c[i])/pa:0}}
+const xs=(f,M)=>f.map((v,j)=>(v-M.mu[j])/M.sd[j]).concat(1);
+const prob=(M,f)=>{const x=xs(f,M);return soft(M.W.map(w=>w.reduce((s,wi,j)=>s+wi*x[j],0)))};
+async function buildFc(a){
+ let rows=[],end=0;
+ for(let pg=0;pg<5;pg++){const r=await kl(a.s,1000,end);rows=r.concat(rows);end=r[0][0]-1}
+ rows.pop();const k=toK(rows),idx=[];for(let i=60;i<rows.length-15;i++)idx.push(i);
+ const cut=Math.floor(idx.length*.7),tr=idx.slice(0,cut-15),te=idx.slice(cut);
+ const F=i=>feats(k,i),Ltr=tr.map(i=>fut(k,i)),prv=pct(Ltr.map(l=>l.rv),.7),per=pct(Ltr.map(l=>l.er),.7);
+ const lab=l=>l.er>=per?2:l.rv>=prv?1:0;
+ const Xr=tr.map(F),d=Xr[0].length,mu=[],sd=[];
+ for(let j=0;j<d;j++){const c=Xr.map(x=>x[j]),m=c.reduce((s,v)=>s+v,0)/c.length;mu.push(m);sd.push(Math.sqrt(c.reduce((s,v)=>s+(v-m)**2,0)/c.length)||1)}
+ const M={mu,sd,W:[0,1,2].map(()=>new Array(d+1).fill(0))},X=Xr.map(f=>xs(f,M)),y=Ltr.map(lab);
+ for(let ep=0;ep<400;ep++){const G=M.W.map(()=>new Array(d+1).fill(0));
+  X.forEach((x,n)=>{const p=soft(M.W.map(w=>w.reduce((s,wi,j)=>s+wi*x[j],0)));for(let c=0;c<3;c++){const e=p[c]-(y[n]===c?1:0);for(let j=0;j<=d;j++)G[c][j]+=e*x[j]}});
+  for(let c=0;c<3;c++)for(let j=0;j<=d;j++)M.W[c][j]-=.5*(G[c][j]/X.length+.001*M.W[c][j])}
+ // out-of-sample test (last 30%, purged by 15 bars)
+ const med=pct(Xr.map(x=>x[1]),.5);let pc=0,hit=0,ac=0,bp=0,bh=0;const bins=[[0,.4],[.4,.6],[.6,1.01]].map(()=>[0,0,0]);
+ te.forEach(i=>{const f=F(i),p=prob(M,f),yy=lab(fut(k,i)),cal=yy===0;
+  if(cal)ac++;if(p.indexOf(Math.max(...p))===0){pc++;if(cal)hit++}
+  if(f[1]<med){bp++;if(cal)bh++}
+  const b=bins[p[0]<.4?0:p[0]<.6?1:2];b[0]++;b[1]+=p[0];b[2]+=cal?1:0});
+ const P=(a,b)=>b?Math.round(100*a/b):0,prec=P(hit,pc),bpr=P(bh,bp);
+ M.beats=pc>=20&&prec>bpr+3;
+ M.note='Out-of-sample on the last '+te.length+' windows ('+(te.length/1440).toFixed(1)+' days): when it said calm, it was right '+prec+'% of the time ('+pc+' calls). Always-calm base rate '+P(ac,te.length)+'%, volatility-percentile baseline '+bpr+'%. False-calm rate '+(pc?100-prec:0)+'%, recall '+P(hit,ac)+'%. Calibration (predicted→actual calm): '+bins.map(b=>b[0]?Math.round(100*b[1]/b[0])+'→'+P(b[2],b[0])+'% (n='+b[0]+')':'n/a').join(' · ')+'. Calm = next 15m has low volatility and low directional efficiency, cut-offs set from training percentiles. Logistic regression on 1m bars, not LightGBM; thresholds are only as good as these few days of data.';
+ FC[a.s]=M;
+}
+async function liveFc(a){
+ const M=FC[a.s];if(!M||!M.W)return;
+ try{const r=await kl(a.s,70);r.pop();const k=toK(r);a.fc={p:prob(M,feats(k,r.length-1)),t:Date.now()}}catch(e){a.fc=null}
+}
+// ---- signal track record: did either side hit 30¢ after each signal first appeared? ----
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem('rlog')||'[]')}catch(e){}
+function track(a,r){
+ if(r.vd==='NO DATA'||r.cm==null)return;
+ if(!a.sig[r.vd])a.sig[r.vd]={tl:Math.round(r.tl),z:r.z,cm:r.cm,pc:a.fc?a.fc.p[0]:null,lo:r.cm};
+ for(const v in a.sig)a.sig[v].lo=Math.min(a.sig[v].lo,r.cm);
+}
+function logRound(){
+ for(const s in A)for(const v in A[s].sig){const e=A[s].sig[v];LOG.push({s,st,v,tl:e.tl,z:e.z,cm:e.cm,pc:e.pc,lo:e.lo})}
+ LOG=LOG.slice(-600);try{localStorage.setItem('rlog',JSON.stringify(LOG))}catch(e){}
+}
+function logStats(s){const o={};['SAFE','CAUTION','NO ENTRY'].forEach(v=>{const e=LOG.filter(x=>x.s===s&&x.v===v);o[v]={n:e.length,b:e.filter(x=>x.lo<=FLOOR).length}});return o}
 // ---- render ----
 function pill(el,txt,c){el.textContent=txt;el.style.color=c[0];el.style.background=c[1];el.style.borderColor=c[0]}
 function render(){
  const now=Date.now(),warns=[];
- for(const s in A){const a=A[s],r=a.res=analyze(a,now);
+ for(const s in A){const a=A[s],r=a.res=analyze(a,now);track(a,r);
   if(a.px.length){const ch=a.strike?(a.p/a.strike-1)*100:null,c=$(s+'c');
    $(s+'p').textContent='$'+a.p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
    c.textContent=ch==null?'—':(ch>=0?'▲ +':'▼ ')+ch.toFixed(3)+'% vs strike';c.className=ch==null?'':ch>=0?'up':'dn'}
@@ -253,16 +323,28 @@ function render(){
  let b=0,s=0;f.tr.forEach(x=>x[2]?s+=x[1]:b+=x[1]);const im=b+s?(b-s)/(b+s):null;
  const ob=f.mk&&f.bk[f.mk.up]&&f.bk[f.mk.dn]?obi(f.bk[f.mk.up]).toFixed(2)+' / '+obi(f.bk[f.mk.dn]).toFixed(2):'—';
  $('micro').textContent='Trade imbalance 1m: '+(im==null?'—':(im>=0?'+':'')+im.toFixed(2))+' · Book imbalance YES/NO: '+ob+' · Spread YES/NO: '+(r.U&&r.D?c1(r.U.sp)+' / '+c1(r.D.sp):'—')+' · Depth (weaker side): '+(r.dp===undefined?'—':'$'+Math.round(r.dp))+' · Round max spread: '+c1(f.maxSp||null)+' · Price coverage: '+Math.round(r.cov*100)+'%';
+ const mm=FC[focus],q=f.fc;$('fclab').textContent='15-minute forecast — '+focus;
+ [0,1,2].forEach(i=>$('fp'+i).textContent=q?Math.round(q.p[i]*100)+'%':'—');$('fp0').style.color=q&&q.p[0]>=.5?'var(--g)':'';
+ $('fq').textContent=q&&now-q.t<120000?'Fresh':'—';
+ $('fm').textContent=!mm?'Training…':mm.err?'Unavailable':mm.beats?'Beats baseline':'Not better than baseline';
+ $('fnote').textContent=!mm?'Fetching ~3.5 days of Binance 1m history and training in your browser…':mm.err||mm.note;
+ const ls=logStats(focus),pv=x=>x.n?Math.round(100*x.b/x.n)+'% ('+x.b+'/'+x.n+')':'—';
+ $('lglab').textContent='Signal track record — '+focus;$('lg0').textContent=pv(ls.SAFE);$('lg1').textContent=pv(ls.CAUTION);$('lg2').textContent=pv(ls['NO ENTRY']);
+ $('lgn').textContent=new Set(LOG.filter(x=>x.s===focus).map(x=>x.st)).size;
+ $('lgnote').textContent='Breach = either side hit 30¢ or lower after the signal first appeared, before that round ended. Each signal level is counted once per round at its first appearance, and only rounds you watched to the end are saved. '+(ls.SAFE.n>=10&&ls['NO ENTRY'].n>=10?(ls.SAFE.b/ls.SAFE.n<ls['NO ENTRY'].b/ls['NO ENTRY'].n?'SAFE is breaching less often than NO ENTRY so far.':'SAFE is NOT breaching less often than NO ENTRY, so the signal is not adding anything yet.'):'Need roughly 30+ signals per level before the percentages mean much.')+' Stored only in this browser; a closed or backgrounded tab misses rounds and dips, which understates breaches.';
  const bnOk=Object.values(A).every(a=>a.p&&now-a.t<STALE_BN),pmOk=Object.values(A).every(a=>a.mk&&mid(a.bk[a.mk.up])&&mid(a.bk[a.mk.dn])&&now-a.pt<STALE_PM);
  $('mode').textContent='Binance '+(bnOk?'✓':'✗')+' · Polymarket '+(pmOk?'✓':'✗');$('fd').style.background=bnOk&&pmOk?'var(--g)':'var(--r)';
  $('rd').textContent=new Date(st*1000).toISOString().slice(11,16);const t=Math.max(0,Math.round(st+900-now/1000));$('tl').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 }
 function step(){
- if(curSt()!==st){initRound();if(pmWs)pmWs.close()}
+ if(curSt()!==st){logRound();initRound();if(pmWs)pmWs.close()}
  const now=Date.now();for(const s in A)sample(A[s],now);render();
 }
-initRound();binance();poly();render();setInterval(step,1000);
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{focus=b.dataset.a;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render()});
+initRound();binance();poly();render();
+Object.values(A).forEach(a=>buildFc(a).then(()=>liveFc(a)).catch(()=>{FC[a.s]={err:'Could not fetch Binance history, so no forecast. Nothing is substituted.'}}));
+setInterval(()=>Object.values(A).forEach(liveFc),60000);setInterval(step,1000);
+$('lgclr').onclick=()=>{LOG=[];try{localStorage.removeItem('rlog')}catch(e){}render()};
+document.querySelectorAll('.tab[data-a]').forEach(b=>b.onclick=()=>{focus=b.dataset.a;document.querySelectorAll('.tab[data-a]').forEach(x=>x.classList.toggle('on',x===b));render()});
 window.addEventListener('resize',()=>{for(const s in A)A[s].chart.applyOptions({width:$(s+'ch').clientWidth})});
 </script>
 </body>
