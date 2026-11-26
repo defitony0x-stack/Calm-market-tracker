@@ -243,7 +243,10 @@ function analyze(a,now){
 // ---- 15-minute forecast: multinomial logistic regression trained in-browser on Binance 1m history ----
 const FC={},pct=(x,q)=>[...x].sort((a,b)=>a-b)[Math.floor(q*(x.length-1))];
 const soft=z=>{const m=Math.max(...z),e=z.map(x=>Math.exp(x-m)),s=e.reduce((a,b)=>a+b);return e.map(x=>x/s)};
-async function kl(sym,lim,end){const r=await fetch('https://api.binance.com/api/v3/klines?symbol='+sym+'USDT&interval=1m&limit='+lim+(end?'&endTime='+end:''));const j=await r.json();if(!Array.isArray(j))throw 0;return j}
+async function kl(sym,lim,end){let err='unknown';
+ for(const b of ['https://api.binance.com','https://data-api.binance.vision']){
+  try{const j=await(await fetch(b+'/api/v3/klines?symbol='+sym+'USDT&interval=1m&limit='+lim+(end?'&endTime='+end:''))).json();if(Array.isArray(j))return j;err=(j&&j.msg)||'bad response'}catch(e){err=(e&&e.message)||'network error'}}
+ throw new Error(err)}
 const toK=rows=>({c:rows.map(x=>+x[4]),v:rows.map(x=>+x[5]),tb:rows.map(x=>+x[9])});
 function feats(k,i){
  const w=n=>{let s=0,pa=0;for(let j=i-n+1;j<=i;j++){const r=Math.log(k.c[j]/k.c[j-1]);s+=r*r;pa+=Math.abs(k.c[j]-k.c[j-1])}return{s:Math.sqrt(s/n)+1e-9,er:pa?Math.abs(k.c[i]-k.c[i-n])/pa:0}};
@@ -341,7 +344,8 @@ function step(){
  const now=Date.now();for(const s in A)sample(A[s],now);render();
 }
 initRound();binance();poly();render();
-Object.values(A).forEach(a=>buildFc(a).then(()=>liveFc(a)).catch(()=>{FC[a.s]={err:'Could not fetch Binance history, so no forecast. Nothing is substituted.'}}));
+const startFc=a=>buildFc(a).then(()=>liveFc(a)).catch(e=>{FC[a.s]={err:'Forecast failed: '+((e&&e.message)||e)+'. Retrying every 30s; nothing is substituted.'};setTimeout(()=>startFc(a),30000)});
+Object.values(A).forEach(startFc);
 setInterval(()=>Object.values(A).forEach(liveFc),60000);setInterval(step,1000);
 $('lgclr').onclick=()=>{LOG=[];try{localStorage.removeItem('rlog')}catch(e){}render()};
 document.querySelectorAll('.tab[data-a]').forEach(b=>b.onclick=()=>{focus=b.dataset.a;document.querySelectorAll('.tab[data-a]').forEach(x=>x.classList.toggle('on',x===b));render()});
