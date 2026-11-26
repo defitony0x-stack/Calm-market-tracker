@@ -7,244 +7,262 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/4.1.3/lightweight-charts.standalone.production.min.js"></script>
 <script>window.LightweightCharts||document.write('<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"><\/script>')</script>
-<script>window.addEventListener('error',function(e){var m=document.getElementById('mode');if(m)m.textContent='Error: '+(e.message||'script failed')});if(!window.LightweightCharts)setTimeout(function(){var m=document.getElementById('mode');if(m&&!window.LightweightCharts)m.textContent='Error: chart library blocked'},500)</script>
+<script>window.addEventListener('error',function(e){var m=document.getElementById('mode');if(m)m.textContent='Error: '+(e.message||'script failed')});setTimeout(function(){var m=document.getElementById('mode');if(!window.LightweightCharts&&m)m.textContent='Error: chart library blocked'},500)</script>
 <style>
-:root{color-scheme:dark;--bg:#070a12;--panel:#0b0f1a;--line:#1a2133;--tx:#eef1f8;--mut:#7d89a6;--g:#22d36b;--gbg:#0a2a1b;--b:#6b7cff;--bbg:#161c3d;--am:#f5b73b;--r:#ff5468;--gr:#8a93a8;--st:#22d36b;--stbg:#08281a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#070a12;--panel:#0b0f1a;--line:#1a2133;--tx:#eef1f8;--mut:#7d89a6;--g:#22d36b;--b:#6b7cff;--am:#f5b73b;--r:#ff5468;--st:#22d36b;--stbg:#08281a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.app{display:grid;grid-template-columns:64px 1fr;min-height:100vh}
-aside{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:26px;padding:28px 0}
-aside svg{width:26px;height:26px;stroke:var(--mut);fill:none;stroke-width:1.8}
-aside svg.on{fill:var(--tx);stroke:none}
-main{padding:16px 20px 28px;max-width:1280px;width:100%}
+main{padding:14px 16px 28px;max-width:1280px;margin:auto}
 .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .tab{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;cursor:pointer}
 .tab.on{color:var(--tx);border-color:#3a4560}
 .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:700}
-.live{margin-left:auto;display:flex;align-items:center;gap:10px;border:1px solid #12331f;background:#08130e;border-radius:999px;padding:8px 16px;font-size:14px}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
-.live b{color:var(--g);font-weight:500}
-.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0}
-.ttl{display:flex;gap:16px;align-items:center}
-.pulse{width:64px;height:64px;border-radius:50%;border:1px solid var(--st);background:var(--stbg);display:grid;place-items:center}
-.pulse svg{width:34px;stroke:var(--st);fill:none;stroke-width:2.4}
-h1{margin:0;font-size:clamp(22px,3.4vw,36px);letter-spacing:-.5px}
-.sub{color:var(--mut);margin-top:4px;font-size:15px}
-.badge{display:flex;align-items:center;gap:16px;border:1px solid var(--st);background:var(--stbg);border-radius:16px;padding:14px 26px;min-width:290px;transition:.3s}
-.badge svg{width:46px;height:46px;stroke:var(--st);fill:none;stroke-width:2.4}
-.badge strong{font-size:clamp(26px,4vw,44px);color:var(--st);letter-spacing:1px;line-height:1}
-.badge small{display:block;margin-top:6px;font-size:13px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#08130e;border-radius:999px;padding:8px 14px;font-size:13px;flex-wrap:wrap}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--am)}
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0}
+.ttl{display:flex;gap:14px;align-items:center}
+.pulse{width:56px;height:56px;border-radius:50%;border:1px solid var(--st);background:var(--stbg);display:grid;place-items:center}
+.pulse svg{width:30px;stroke:var(--st);fill:none;stroke-width:2.4}
+h1{margin:0;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.5px}
+.sub{color:var(--mut);margin-top:4px;font-size:14px}
+.badge{display:flex;align-items:center;gap:14px;border:1px solid var(--st);background:var(--stbg);border-radius:16px;padding:12px 22px;min-width:290px;transition:.3s}
+.badge svg{width:42px;height:42px;stroke:var(--st);fill:none;stroke-width:2.4}
+.badge strong{font-size:clamp(24px,4vw,40px);color:var(--st);letter-spacing:1px;line-height:1}
+.badge small{display:block;margin-top:6px;font-size:13px;color:var(--tx)}
+#warn{display:none;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-weight:600;font-size:15px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .ch{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
-.ch .px{margin-left:auto;display:flex;gap:14px;align-items:baseline}
+.ch .px{margin-left:auto;display:flex;gap:12px;align-items:baseline;font-size:17px}
 .up{color:var(--g)} .dn{color:var(--r)}
-.chart{height:170px;margin:10px -6px 6px}
-.cf{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:14px;font-size:18px}
-.cf span{color:var(--mut)} .cf b{font-weight:600;margin-left:6px}
-.pill{margin-left:auto;border-radius:999px;padding:8px 20px;font-weight:600;font-size:16px}
-.strip{display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
-.strip>div{padding:18px 20px;border-right:1px solid var(--line)}
+.chart{height:150px;margin:8px -6px 4px}
+.cf{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px;font-size:16px;flex-wrap:wrap}
+.cf span{color:var(--mut)} .cf b{font-weight:600;margin-left:5px;color:var(--tx)}
+.pill{border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;border:1px solid}
+.sec{margin-top:16px;font-size:13px;color:var(--mut);letter-spacing:.5px;text-transform:uppercase}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.strip>div{padding:14px 16px;border-right:1px solid var(--line)}
 .strip>div:last-child{border:0}
-.strip small{color:var(--mut);font-size:14px;display:block}
-.strip b{font-size:24px;display:block;margin-top:4px}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;color:var(--mut);font-size:13px}
-.ctl button{background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
-.ctl button.on{color:var(--tx);border-color:#3a4560}
-.note{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.5}
+.strip small{color:var(--mut);font-size:12px;display:block}
+.strip b{font-size:20px;display:block;margin-top:4px}
+.note{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.6}
 .st-CALM{--st:#22d36b;--stbg:#08281a}.st-TRANSITIONING{--st:#f5b73b;--stbg:#2a210a}.st-VOLATILE{--st:#ff5468;--stbg:#2c0d13}.st-UNRELIABLE{--st:#8a93a8;--stbg:#161a24}
-@media(max-width:820px){.cards{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip>div{border-bottom:1px solid var(--line)}.app{grid-template-columns:48px 1fr}main{padding:12px}.live{margin-left:0}.badge{min-width:0;width:100%}}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip>div{border-bottom:1px solid var(--line)}main{padding:12px}.live{margin-left:0}.badge{min-width:0;width:100%}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside>
-<svg class="on" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="2" width="4" height="19" rx="1"/></svg>
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
-</aside>
 <main>
 <div class="top">
 <button class="tab on" data-a="BTC"><span class="dot" style="background:#f7931a">₿</span>BTC</button>
 <button class="tab" data-a="ETH"><span class="dot" style="background:#627eea">Ξ</span>ETH</button>
-<div class="live"><i></i><b id="mode">Connecting…</b>· 15m Window<span style="color:var(--mut)">|</span><span id="clk">--:-- UTC</span></div>
+<div class="live"><i id="fd"></i><b id="mode" style="font-weight:500">Connecting…</b><span style="color:var(--mut)">| Round <span id="rd">--:--</span> UTC · <span id="tl">--</span> left</span></div>
 </div>
-<div class="hero" id="hero">
+<div class="hero st-UNRELIABLE" id="hero">
 <div class="ttl"><div class="pulse"><svg viewBox="0 0 40 40"><path d="M2 21h8l5-14 8 26 5-12h10"/></svg></div>
-<div><h1>Market Calmness Monitor</h1><div class="sub">BTC &amp; ETH • 15-Minute Market Condition</div></div></div>
-<div class="badge"><svg viewBox="0 0 48 48" id="bico"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/></svg><div><strong id="state">CALM</strong><small id="stsub">Market is balanced and stable</small></div></div>
+<div><h1>Market Calmness Monitor</h1><div class="sub" id="hsub">BTC &amp; ETH • current 15-minute round</div></div></div>
+<div class="badge"><svg viewBox="0 0 48 48" id="bico"><circle cx="24" cy="24" r="21"/><path d="M24 14v11l7 5"/></svg><div><strong id="state">—</strong><small id="stsub">Connecting…</small></div></div>
 </div>
+<div id="warn"></div>
 <div class="cards">
-<div class="card"><div class="ch"><span class="dot" style="background:#f7931a">₿</span>BTC<span class="px"><span id="BTCp">—</span><span id="BTCc" class="up">—</span></span></div><div class="chart" id="BTCch"></div>
-<div class="cf"><span>YES<b id="BTCy" class="up">—</b></span><span>NO<b id="BTCn" style="color:var(--tx)">—</b></span><span class="pill" id="BTCpill">—</span></div></div>
-<div class="card"><div class="ch"><span class="dot" style="background:#627eea">Ξ</span>ETH<span class="px"><span id="ETHp">—</span><span id="ETHc" class="up">—</span></span></div><div class="chart" id="ETHch"></div>
-<div class="cf"><span>YES<b id="ETHy" style="color:var(--b)">—</b></span><span>NO<b id="ETHn" style="color:var(--tx)">—</b></span><span class="pill" id="ETHpill">—</span></div></div>
+<div class="card"><div class="ch"><span class="dot" style="background:#f7931a">₿</span>BTC<span class="px"><span id="BTCp">—</span><span id="BTCc">—</span></span></div><div class="chart" id="BTCch"></div>
+<div class="cf"><span>YES<b id="BTCy">—</b></span><span>NO<b id="BTCn">—</b></span><span class="pill" id="BTCpill" style="margin-left:auto">—</span><span class="pill" id="BTCvd">—</span></div></div>
+<div class="card"><div class="ch"><span class="dot" style="background:#627eea">Ξ</span>ETH<span class="px"><span id="ETHp">—</span><span id="ETHc">—</span></span></div><div class="chart" id="ETHch"></div>
+<div class="cf"><span>YES<b id="ETHy">—</b></span><span>NO<b id="ETHn">—</b></span><span class="pill" id="ETHpill" style="margin-left:auto">—</span><span class="pill" id="ETHvd">—</span></div></div>
 </div>
+<div class="sec" id="elab">Entry check</div>
 <div class="strip">
-<div><small id="vlab">Volatility (BTC)</small><b id="vol">—</b></div>
-<div><small>Market Balance</small><b id="bal">—</b></div>
-<div><small>Directional Efficiency</small><b id="er">—</b></div>
-<div><small>Calmness Score</small><b id="score">—</b></div>
-<div><small>Observation Period</small><b>15 Minutes</b></div>
+<div><small>Entry signal</small><b id="evd">—</b></div>
+<div><small>Distance from strike (σ)</small><b id="ez">—</b></div>
+<div><small>Model fair YES</small><b id="ef">—</b></div>
+<div><small>Strike (Binance open)</small><b id="ek">—</b></div>
+<div><small>Round low YES / NO</small><b id="elo">—</b></div>
 </div>
-<div class="ctl"><span id="scl">Scenario:</span>
-<button data-s="auto" class="on">Auto cycle</button><button data-s="calm">Calm</button><button data-s="trend">Trending</button><button data-s="vol">Volatile</button><button data-s="thin">Thin book</button>
-<span id="reasons" style="margin-left:auto"></span></div>
-<div class="note">Live data: Binance BTCUSDT/ETHUSDT trades and Polymarket 15-minute Up/Down order books, streamed straight from your browser. If a feed is blocked on your network the page falls back to a clearly labelled simulation. Observation tool only; it places no orders.</div>
+<div class="note" id="ewhy"></div>
+<div class="sec" id="mlab">Market measurements</div>
+<div class="strip">
+<div><small>Volatility (15m-equiv)</small><b id="vol">—</b></div>
+<div><small>Vol acceleration (1m/5m)</small><b id="acc">—</b></div>
+<div><small>Jump share of variance</small><b id="jmp">—</b></div>
+<div><small>Directional efficiency</small><b id="er">—</b></div>
+<div><small>Calmness score</small><b id="score">—</b></div>
+</div>
+<div class="note" id="micro"></div>
+<div class="note">Live data only. Binance BTCUSDT/ETHUSDT trades and Polymarket 15-minute Up/Down order books, streamed from your browser. Every round (UTC :00/:15/:30/:45) the window resets, the new market is looked up and the strike is re-read. If a feed fails, the status above shows it and the readings go UNRELIABLE; nothing is simulated or filled in. The strike is Binance's price at round start; Polymarket settles on its own reference (Chainlink), so treat distance-to-strike as an estimate. Observation tool only; it places no orders and cannot guarantee a side stays above 30¢.</div>
 </main>
-</div>
 <script>
-const W=900;
-const CFG={BTC:{p:92842.17,k:1,col:'#22d36b',top:'rgba(34,211,107,.28)'},ETH:{p:3263.45,k:1.3,col:'#6b7cff',top:'rgba(107,124,255,.28)'}};
-const A={};let scen='auto',focus='BTC',tick=0,T0=Math.floor(Date.now()/1000)-W;
-const rn=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)/Math.sqrt(.5)};
-const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-function regime(){
- if(scen==='thin')return'calm';
- if(scen!=='auto')return scen;
- const t=tick%300;return t<180?'calm':t<240?'trend':'vol';
-}
-for(const s in CFG){
- const a=A[s]={s,px:[],y:[],spread:.01,depth:4200,anchor:CFG[s].p,dir:1};
- a.chart=LightweightCharts.createChart(document.getElementById(s+'ch'),{layout:{background:{color:'transparent'},textColor:'#7d89a6'},grid:{vertLines:{visible:false},horzLines:{visible:false}},rightPriceScale:{visible:false},leftPriceScale:{visible:false},timeScale:{visible:false,borderVisible:false},handleScroll:false,handleScale:false,crosshair:{mode:0,vertLine:{visible:false},horzLine:{visible:false}}});
- a.ps=a.chart.addAreaSeries({lineColor:CFG[s].col,topColor:CFG[s].top,bottomColor:'rgba(0,0,0,0)',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
- a.ys=a.chart.addLineSeries({priceScaleId:'yes',color:'rgba(245,183,59,.8)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,autoscaleInfoProvider:()=>({priceRange:{minValue:.3,maxValue:.7}})});
+const FLOOR=.30,WARN=.35,ZSAFE=.4,ZMAX=.6,MINLEFT=120,WARM=120,STALE_BN=5000,STALE_PM=30000;
+const K={BTC:1,ETH:1.3},COL={BTC:['#22d36b','rgba(34,211,107,.28)'],ETH:['#6b7cff','rgba(107,124,255,.28)']};
+const ST={CALM:['#22d36b','#08281a'],TRANSITIONING:['#f5b73b','#2a210a'],VOLATILE:['#ff5468','#2c0d13'],UNRELIABLE:['#8a93a8','#161a24']};
+const VD={SAFE:['#22d36b','#08281a'],CAUTION:['#f5b73b','#2a210a'],'NO ENTRY':['#ff5468','#2c0d13'],'NO DATA':['#8a93a8','#161a24']};
+const SUB={CALM:'Market is balanced and stable',TRANSITIONING:'Conditions are starting to change',VOLATILE:'Excessive fluctuation detected'};
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const c1=x=>x==null?'—':(x*100).toFixed(1)+'¢',sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+const curSt=()=>Math.floor(Date.now()/9e5)*900;
+let st=curSt(),focus='BTC';
+const A={};
+for(const s of ['BTC','ETH']){
+ const a=A[s]={s,p:0,t:0,pt:0,tr:[]};
+ a.chart=LightweightCharts.createChart($(s+'ch'),{layout:{background:{color:'transparent'},textColor:'#7d89a6'},grid:{vertLines:{visible:false},horzLines:{visible:false}},rightPriceScale:{visible:false},leftPriceScale:{visible:false},timeScale:{visible:false,borderVisible:false},handleScroll:false,handleScale:false,crosshair:{mode:0,vertLine:{visible:false},horzLine:{visible:false}}});
+ a.ps=a.chart.addAreaSeries({lineColor:COL[s][0],topColor:COL[s][1],bottomColor:'rgba(0,0,0,0)',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+ a.ys=a.chart.addLineSeries({priceScaleId:'yes',color:'rgba(245,183,59,.8)',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,autoscaleInfoProvider:()=>({priceRange:{minValue:.2,maxValue:.8}})});
  a.chart.priceScale('yes').applyOptions({visible:false});
- a.pr=CFG[s].p;a.yv=.5;
 }
-// ---- feed: replace this simulator with Binance @aggTrade + Polymarket book/best_bid_ask data ----
-function feed(a,r){
- const c=CFG[a.s],sg={calm:2e-5,trend:3e-5,vol:1.8e-4}[r]*c.k;
- const drift=r==='trend'?3e-5*c.k*a.dir:0, rev=r==='calm'?.02:0;
- let ret=sg*rn()+drift-rev*(a.pr-a.anchor)/a.anchor;
- if(r==='vol'&&Math.random()<.04)ret+=(Math.random()<.5?-1:1)*6e-4*c.k;
- a.pr*=1+ret;
- if(r==='calm')a.anchor+=(a.pr-a.anchor)*.002;
- const n=a.px.length,ma=n>300?a.px.slice(-300).reduce((x,y)=>x+y,0)/300:a.pr;
- const k=r==='vol'?60:r==='trend'?45:25;
- const target=.5+clamp((a.pr-ma)/a.pr*k*(r==='calm'?1:1.6),-.45,.45);
- a.yv=clamp(a.yv+.3*(target-a.yv)+.0006*rn(),.03,.97);
- a.spread=scen==='thin'?.06:r==='vol'?.03:.01;
- a.depth=scen==='thin'?70+30*Math.random():(r==='vol'?1500:4200)*(1+.08*rn());
- return{p:a.pr,y:a.yv};
+// ---- round lifecycle: everything resets at each 15-minute boundary ----
+function initRound(){
+ st=curSt();
+ for(const s in A){const a=A[s];
+  Object.assign(a,{px:[],u:[],d:[],lt:0,strike:null,bf:false,mk:null,bk:{},minU:1,minD:1,maxU:0,maxD:0,minUt:0,minDt:0,maxSp:0,res:null});
+  a.ps.setData([]);a.ys.setData([]);backfill(a)}
 }
-function push(a,d,t){
- a.px.push(d.p);a.y.push(d.y);if(a.px.length>W){a.px.shift();a.y.shift()}
- a.ps.update({time:t,value:d.p});a.ys.update({time:t,value:d.y});
+async function backfill(a){
+ const my=st;
+ for(const h of ['https://api.binance.com','https://data-api.binance.vision']){
+  try{const k=await(await fetch(h+'/api/v3/klines?symbol='+a.s+'USDT&interval=1s&startTime='+my*1000+'&limit=1000')).json();
+   if(my!==st)return;
+   if(Array.isArray(k)&&k.length){a.strike=+k[0][1];const ns=Date.now();
+    k.forEach(x=>{if(x[6]<ns-1500&&x[0]/1000>a.lt)push(a,+x[4],x[0]/1000)});a.chart.timeScale().fitContent();break}
+  }catch(e){}
+ }
+ if(my===st)a.bf=true;
 }
-
-let mode='live',note='';
-const L=s=>A[s].live||(A[s].live={px:0,bk:{},mk:null});
-const bookOf=(s,id)=>L(s).bk[id]||(L(s).bk[id]={b:new Map(),a:new Map()});
-const own=id=>['BTC','ETH'].find(s=>L(s).mk&&(L(s).mk.up===id||L(s).mk.dn===id));
+function push(a,p,t){a.px.push(p);a.lt=t;a.ps.update({time:t,value:p});if(a.px.length%10===0)a.chart.timeScale().fitContent();
+ if(a.strike==null&&t-st<10)a.strike=p}
+// ---- Binance trades ----
 const HOSTS=['wss://stream.binance.com:9443','wss://data-stream.binance.vision'];let hi=0;
 function binance(){
  const ws=new WebSocket(HOSTS[hi]+'/stream?streams=btcusdt@aggTrade/ethusdt@aggTrade');
- ws.onmessage=e=>{const d=JSON.parse(e.data).data;if(d)L(d.s==='BTCUSDT'?'BTC':'ETH').px=+d.p};
+ ws.onmessage=e=>{const d=JSON.parse(e.data).data;if(!d||!d.s)return;const a=A[d.s==='BTCUSDT'?'BTC':'ETH'],t=Date.now();a.p=+d.p;a.t=t;a.tr.push([t,+d.q,d.m]);while(a.tr.length&&a.tr[0][0]<t-6e4)a.tr.shift()};
  ws.onerror=()=>ws.close();
  ws.onclose=()=>{hi=(hi+1)%HOSTS.length;setTimeout(binance,2000)};
 }
-async function resolve(s){
- const st=Math.floor(Date.now()/9e5)*900;
- const j=await(await fetch('https://gamma-api.polymarket.com/events?slug='+s.toLowerCase()+'-updown-15m-'+st)).json();
+// ---- Polymarket: market lookup + order books ----
+async function resolve(a){
+ const j=await(await fetch('https://gamma-api.polymarket.com/events?slug='+a.s.toLowerCase()+'-updown-15m-'+st)).json();
  const m=j[0].markets[0],pj=x=>typeof x==='string'?JSON.parse(x):x,ids=pj(m.clobTokenIds),oc=pj(m.outcomes),ui=oc.findIndex(o=>/up/i.test(o));
- const l=L(s);l.mk={st,up:ids[ui<0?0:ui],dn:ids[ui===1?0:1]};l.bk={};
+ a.mk={up:ids[ui<0?0:ui],dn:ids[ui===1?0:1]};a.bk={};
 }
-function applyLvl(id,side,price,size){const s=own(id);if(!s)return;const b=bookOf(s,id),mp=/b/i.test(side)?b.b:b.a;+size>0?mp.set(+price,+size):mp.delete(+price)}
+const own=id=>Object.keys(A).find(s=>A[s].mk&&(A[s].mk.up===id||A[s].mk.dn===id));
+const bookOf=(a,id)=>a.bk[id]||(a.bk[id]={b:new Map(),a:new Map()});
+function applyLvl(id,side,price,size){const s=own(id);if(!s)return;const a=A[s],b=bookOf(a,id),mp=/b/i.test(side)?b.b:b.a;+size>0?mp.set(+price,+size):mp.delete(+price);a.pt=Date.now()}
+let pmWs=null;
 function poly(){
- const ws=new WebSocket('wss://ws-subscriptions-clob.polymarket.com/ws/market');let hb;
+ const ws=new WebSocket('wss://ws-subscriptions-clob.polymarket.com/ws/market');pmWs=ws;let hb;
  ws.onopen=async()=>{
-  try{await Promise.all(['BTC','ETH'].map(resolve))}catch(e){ws.close();return}
-  ws.send(JSON.stringify({assets_ids:['BTC','ETH'].flatMap(s=>[L(s).mk.up,L(s).mk.dn]),type:'market'}));
-  hb=setInterval(()=>{ws.send('PING');if(Math.floor(Date.now()/9e5)*900!==L('BTC').mk.st)ws.close()},10000);
+  for(;;){try{await Promise.all(Object.values(A).map(resolve));break}catch(e){await sleep(3000);if(ws.readyState!==1)return}}
+  ws.send(JSON.stringify({assets_ids:Object.values(A).flatMap(a=>[a.mk.up,a.mk.dn]),type:'market'}));
+  hb=setInterval(()=>ws.send('PING'),10000);
  };
  ws.onmessage=e=>{
   if(e.data==='PONG')return;let m;try{m=JSON.parse(e.data)}catch{return}
   (Array.isArray(m)?m:[m]).forEach(ev=>{
    if(ev.event_type==='book'){const s=own(ev.asset_id);if(!s)return;
-    L(s).bk[ev.asset_id]={b:new Map((ev.bids||ev.buys||[]).map(x=>[+x.price,+x.size])),a:new Map((ev.asks||ev.sells||[]).map(x=>[+x.price,+x.size]))}}
+    A[s].bk[ev.asset_id]={b:new Map((ev.bids||ev.buys||[]).map(x=>[+x.price,+x.size])),a:new Map((ev.asks||ev.sells||[]).map(x=>[+x.price,+x.size]))};A[s].pt=Date.now()}
    else if(ev.event_type==='price_change')(ev.price_changes||ev.changes||[]).forEach(c=>applyLvl(c.asset_id||ev.asset_id,c.side,c.price,c.size));
   });
  };
  ws.onerror=()=>ws.close();
- ws.onclose=()=>{clearInterval(hb);setTimeout(poly,3000)};
+ ws.onclose=()=>{clearInterval(hb);setTimeout(poly,2000)};
 }
-function mid(bk){if(!bk||!bk.b.size||!bk.a.size)return null;const bb=Math.max(...bk.b.keys()),ba=Math.min(...bk.a.keys());return{m:(bb+ba)/2,sp:ba-bb}}
-function depth(bk){const top=(mp,d)=>[...mp.entries()].sort((x,y)=>d?y[0]-x[0]:x[0]-y[0]).slice(0,5).reduce((t,[p,z])=>t+p*z,0);return top(bk.b,1)+top(bk.a,0)}
-function liveSample(a,now){
- const l=L(a.s);if(!l.px||now<=(a.lt||0))return;
- const up=l.mk&&mid(l.bk[l.mk.up]),dn=l.mk&&mid(l.bk[l.mk.dn]);
- a.noBook=!(up&&dn);let y=.5;
- if(up&&dn){y=up.m/(up.m+dn.m);a.spread=up.sp;a.depth=depth(l.bk[l.mk.up])}else{a.spread=1;a.depth=0}
- a.lt=now;push(a,{p:l.px,y},now);if(a.px.length%5===0)a.chart.timeScale().fitContent();
+const mid=bk=>{if(!bk||!bk.b.size||!bk.a.size)return null;const bb=Math.max(...bk.b.keys()),ba=Math.min(...bk.a.keys());return{m:(bb+ba)/2,sp:ba-bb}};
+const top5=(mp,d)=>[...mp.entries()].sort((x,y)=>d?y[0]-x[0]:x[0]-y[0]).slice(0,5);
+const depth=bk=>top5(bk.b,1).concat(top5(bk.a,0)).reduce((t,[p,z])=>t+p*z,0);
+const obi=bk=>{const q=(mp,d)=>top5(mp,d).reduce((t,[,z])=>t+z,0),B=q(bk.b,1),S=q(bk.a,0);return B+S?(B-S)/(B+S):0};
+// ---- per-second sampling: stale data is never repeated or filled in ----
+function sample(a,now){
+ const t=Math.floor(now/1000);if(!a.bf||t<=a.lt||!a.p||now-a.t>STALE_BN)return;
+ push(a,a.p,t);
+ const U=a.mk&&mid(a.bk[a.mk.up]),D=a.mk&&mid(a.bk[a.mk.dn]);
+ if(U&&D&&now-a.pt<STALE_PM){a.u.push(U.m);a.d.push(D.m);a.ys.update({time:t,value:U.m});
+  if(U.m<a.minU){a.minU=U.m;a.minUt=now}if(D.m<a.minD){a.minD=D.m;a.minDt=now}
+  a.maxU=Math.max(a.maxU,U.m);a.maxD=Math.max(a.maxD,D.m);a.maxSp=Math.max(a.maxSp,U.sp,D.sp)}
 }
-function toSim(why){
- mode='sim';note=why;T0=Math.floor(Date.now()/1000)-W;
- for(const s in A){const a=A[s];a.px=[];a.y=[];a.noBook=false;a.ps.setData([]);a.ys.setData([]);a.pr=CFG[s].p;for(let i=0;i<W;i++)push(a,feed(a,'calm'),T0+i);a.chart.timeScale().fitContent()}
- document.querySelectorAll('.ctl button,#scl').forEach(x=>x.style.display='');
-}
-// ---- calmness engine ----
-function analyze(a){
- const p=a.px,n=p.length,k=CFG[a.s].k;let rv=0,path=0;
- if(n<120)return{rv:0,er:0,Y:a.y[n-1]??.5,score:0,st:'UNRELIABLE',bad:[],cr:0,warm:n};
- for(let i=1;i<n;i++){const r=Math.log(p[i]/p[i-1]);rv+=r*r;path+=Math.abs(p[i]-p[i-1])}
- rv=Math.sqrt(rv);const er=path?Math.abs(p[n-1]-p[0])/path:0;
- const ds=p.filter((_,i)=>i%10===0),m=ds.reduce((x,y)=>x+y,0)/ds.length;
- let cr=0;for(let i=1;i<ds.length;i++)if((ds[i]-m)*(ds[i-1]-m)<0)cr++;
- const Y=a.y[n-1],yr=Math.max(...a.y)-Math.min(...a.y);
- const sRV=clamp(1-(rv-.0008*k)/(.0022*k)),sER=clamp(1-er/.5),sOsc=clamp(cr/8);
- const sBal=clamp(1-Math.abs(Y-.5)/.1),sStab=clamp(1-yr/.05);
- const sLiq=clamp(1-(a.spread-.01)/.03)*.5+clamp(a.depth/3000)*.5;
- const score=100*(.25*sRV+.2*sER+.15*sOsc+.15*sBal+.15*sStab+.1*sLiq);
- const bad=[];
- if(rv>.003*k)bad.push('BTC volatility high'.replace('BTC',a.s));
- if(er>.35)bad.push('persistent trend');
- if(Y<.4||Y>.6)bad.push('YES outside 40–60%');
- if(yr>.05)bad.push('contract moving >5¢');
- let st;
- if(a.noBook||a.depth<300||a.spread>.05)st='UNRELIABLE';
- else if(rv>.003*k||yr>.1)st='VOLATILE';
- else if(score>=80&&!bad.length)st='CALM';
- else st='TRANSITIONING';
- return{rv,er,Y,score,st,bad,cr};
-}
-const SUB={CALM:'Market is balanced and stable',TRANSITIONING:'Conditions are starting to change',VOLATILE:'Excessive fluctuation detected',UNRELIABLE:'Thin liquidity or stale data'};
-const $=id=>document.getElementById(id);
-function render(){
- for(const s in A){
-  const a=A[s],r=a.res=analyze(a),p=a.px;if(!p.length)continue;const last=p[p.length-1],ch=(last/p[0]-1)*100;
-  $(s+'p').textContent='$'+last.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const c=$(s+'c');c.textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'%';c.className=ch>=0?'up':'dn';
-  $(s+'y').textContent=(r.Y*100).toFixed(1)+'%';$(s+'n').textContent=((1-r.Y)*100).toFixed(1)+'%';
-  const bal=r.Y>=.4&&r.Y<=.6,pl=$(s+'pill');
-  pl.textContent=bal?'Balanced':'Skewed';pl.style.background=bal?(s==='BTC'?'var(--gbg)':'var(--bbg)'):'#2c0d13';pl.style.color=bal?(s==='BTC'?'var(--g)':'var(--b)'):'var(--r)';
+// ---- calmness + entry engine ----
+function analyze(a,now){
+ const p=a.px,n=p.length,k=K[a.s],tl=st+900-now/1000,S=a.p,el=now/1000-st,R={n,tl,S,why:[],bad:[]};
+ const U=a.mk&&mid(a.bk[a.mk.up]),D=a.mk&&mid(a.bk[a.mk.dn]);Object.assign(R,{U,D});
+ R.cov=el>0?clamp(n/el):0;
+ if(n<WARM)R.why.push('Collecting data ('+n+'/'+WARM+'s)');else if(R.cov<.9)R.why.push('Price coverage '+Math.round(R.cov*100)+'%');
+ if(!S||now-a.t>STALE_BN)R.why.push('Binance data stale');
+ if(!U||!D)R.why.push('Waiting for Polymarket book');
+ else{if(now-a.pt>STALE_PM)R.why.push('Polymarket data stale');if(Math.max(U.sp,D.sp)>.05)R.why.push('Spread over 5¢');
+  R.dp=Math.min(depth(a.bk[a.mk.up]),depth(a.bk[a.mk.dn]));if(R.dp<300)R.why.push('Depth under $300')}
+ if(n>=30){
+  const r=[];for(let i=1;i<n;i++)r.push(Math.log(p[i]/p[i-1]));
+  const q=x=>Math.sqrt(x.reduce((t,v)=>t+v*v,0)/x.length);
+  R.sig=q(r);R.v15=R.sig*30;R.v1=q(r.slice(-60))*30;R.v5=q(r.slice(-300))*30;R.acc=R.v5?R.v1/R.v5:1;
+  let RV=0,BV=0,path=0;r.forEach((v,i)=>{RV+=v*v;if(i)BV+=Math.abs(v)*Math.abs(r[i-1])});BV*=Math.PI/2;R.jump=RV?clamp((RV-BV)/RV):0;
+  for(let i=1;i<n;i++)path+=Math.abs(p[i]-p[i-1]);R.er=path?Math.abs(p[n-1]-p[0])/path:0;
+  const x=r.slice(-300),m=x.reduce((t,v)=>t+v,0)/x.length;let nu=0,de=0;x.forEach((v,i)=>{de+=(v-m)**2;if(i)nu+=(v-m)*(x[i-1]-m)});R.ac=de?nu/de:0;
+  if(a.strike&&tl>0&&R.sig>0){R.z=(S-a.strike)/(S*R.sig*Math.sqrt(tl));R.fair=Phi(R.z)}
  }
- const f=A[focus],r=f.res,h=$('hero');
- h.className='hero st-'+r.st;document.querySelector('.badge').parentElement.className='hero st-'+r.st;
- $('state').textContent=r.st;$('stsub').textContent=r.warm!==undefined?'Collecting data ('+r.warm+'/120s)':f.noBook?'Waiting for Polymarket order book':SUB[r.st];
- const ic=$('bico');ic.innerHTML=r.st==='CALM'?'<circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/>':r.st==='VOLATILE'?'<circle cx="24" cy="24" r="21"/><path d="M24 12v15M24 34v1"/>':'<circle cx="24" cy="24" r="21"/><path d="M24 14v11l7 5"/>';
- $('vlab').textContent='Volatility ('+focus+')';
- const lv=r.rv<.0012*CFG[focus].k?'Low':r.rv<.003*CFG[focus].k?'Moderate':'High';
- const v=$('vol');v.textContent=lv;v.style.color=lv==='Low'?'var(--g)':lv==='High'?'var(--r)':'var(--am)';
- $('bal').textContent=Math.round(r.Y*100)+' / '+Math.round((1-r.Y)*100);
- $('er').textContent=r.er.toFixed(2);$('score').textContent=Math.round(r.score)+'/100';
- $('reasons').textContent=r.bad.length?'Blocking CALM: '+r.bad.join(', '):'';
- $('clk').textContent=new Date().toISOString().slice(11,16)+' UTC';
- $('mode').textContent=mode==='sim'?'Simulated'+(note?' ('+note+')':''):(A.BTC.noBook||A.ETH.noBook?'Live · waiting for Polymarket':'Live');
+ let Y=.5;
+ if(R.why.length||R.sig===undefined||!U||!D){R.st='UNRELIABLE';R.score=0}
+ else{
+  Y=R.Y=U.m/(U.m+D.m);R.yr=Math.max(a.maxU-a.minU,a.maxD-a.minD);
+  const sRV=clamp(1-(R.v15-.0008*k)/(.0022*k)),sER=clamp(1-R.er/.5),sJ=clamp(1-R.jump/.6),sP=clamp(1-Math.max(0,R.ac)/.3),sBal=clamp(1-Math.abs(Y-.5)/.1),sSt=clamp(1-R.yr/.05),sLiq=clamp(1-(Math.max(U.sp,D.sp)-.01)/.03)*.5+clamp(R.dp/3000)*.5;
+  R.score=100*(.25*sRV+.2*sER+.1*sJ+.1*sP+.1*sBal+.15*sSt+.1*sLiq);
+  if(R.v15>.003*k)R.bad.push(a.s+' volatility high');if(R.er>.35)R.bad.push('persistent trend');if(R.jump>.5)R.bad.push('jump activity');
+  if(R.acc>2)R.bad.push('volatility accelerating');if(Y<.4||Y>.6)R.bad.push('YES outside 40–60%');if(R.yr>.05)R.bad.push('contract moved >5¢');
+  R.st=(R.v15>.003*k||R.yr>.1||R.jump>.6)?'VOLATILE':(R.score>=80&&!R.bad.length)?'CALM':'TRANSITIONING';
+ }
+ // 30¢ floor watch + entry signal
+ const cm=U&&D?Math.min(U.m,D.m):null;R.cm=cm;R.warn=cm==null?null:cm<=FLOOR?'breach':cm<=WARN?'near':null;
+ const why=[];
+ if(R.st==='UNRELIABLE')R.vd='NO DATA',why.push(R.why[0]||'insufficient data');
+ else if(R.z===undefined)R.vd='NO DATA',why.push(!a.strike?'strike unavailable':'round ending');
+ else{
+  const blk=[],cau=[];
+  if(R.st==='VOLATILE')blk.push('market volatile');if(Math.abs(R.z)>ZMAX)blk.push('spot too far from strike ('+R.z.toFixed(2)+'σ)');
+  if(cm<=WARN)blk.push('a side is at '+c1(cm));if(R.tl<MINLEFT)blk.push('under '+MINLEFT+'s left');
+  if(R.st==='TRANSITIONING')cau.push('conditions changing');if(Math.abs(R.z)>ZSAFE)cau.push('spot drifting from strike ('+R.z.toFixed(2)+'σ)');if(cm<.4)cau.push('a side is under 40¢');
+  R.vd=blk.length?'NO ENTRY':cau.length?'CAUTION':'SAFE';why.push(...(blk.length?blk:cau));
+ }
+ R.vwhy=why;return R;
+}
+// ---- render ----
+function pill(el,txt,c){el.textContent=txt;el.style.color=c[0];el.style.background=c[1];el.style.borderColor=c[0]}
+function render(){
+ const now=Date.now(),warns=[];
+ for(const s in A){const a=A[s],r=a.res=analyze(a,now);
+  if(a.px.length){const ch=a.strike?(a.p/a.strike-1)*100:null,c=$(s+'c');
+   $(s+'p').textContent='$'+a.p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+   c.textContent=ch==null?'—':(ch>=0?'▲ +':'▼ ')+ch.toFixed(3)+'% vs strike';c.className=ch==null?'':ch>=0?'up':'dn'}
+  $(s+'y').textContent=c1(r.U&&r.U.m);$(s+'n').textContent=c1(r.D&&r.D.m);
+  pill($(s+'pill'),r.st,ST[r.st]);pill($(s+'vd'),r.vd,VD[r.vd]);
+  if(r.warn)warns.push((r.warn==='breach'?'🛑 ':'⚠ ')+s+': '+(r.U.m<r.D.m?'YES':'NO')+' at '+c1(r.cm)+(r.warn==='breach'?' — below 30¢':' — approaching 30¢'));
+ }
+ const f=A[focus],r=f.res,h=$('hero');h.className='hero st-'+r.st;
+ const w=$('warn');w.style.display=warns.length?'block':'none';w.innerHTML=warns.join('<br>');
+ const worst=warns.some(x=>x.startsWith('🛑'));w.style.background=worst?'#2c0d13':'#2a210a';w.style.color=worst?'#ff5468':'#f5b73b';w.style.border='1px solid '+(worst?'#ff5468':'#f5b73b');
+ $('state').textContent=r.st;$('stsub').textContent=r.st==='UNRELIABLE'?r.why[0]||'Waiting for data':SUB[r.st];
+ $('bico').innerHTML=r.st==='CALM'?'<circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/>':r.st==='VOLATILE'?'<circle cx="24" cy="24" r="21"/><path d="M24 12v15M24 34v1"/>':'<circle cx="24" cy="24" r="21"/><path d="M24 14v11l7 5"/>';
+ $('elab').textContent='Entry check — '+focus;$('mlab').textContent='Market measurements — '+focus;
+ const ev=$('evd');ev.textContent=r.vd;ev.style.color=VD[r.vd][0];
+ $('ez').textContent=r.z===undefined?'—':(r.z>=0?'+':'')+r.z.toFixed(2)+'σ';
+ $('ef').textContent=r.fair===undefined?'—':c1(r.fair);
+ $('ek').textContent=f.strike?'$'+f.strike.toLocaleString('en-US',{minimumFractionDigits:2}):'—';
+ $('elo').textContent=f.u.length?c1(f.minU)+' / '+c1(f.minD):'—';
+ $('ewhy').textContent=r.vd==='SAFE'?'All entry conditions met: calm market, spot within '+ZSAFE+'σ of strike, both sides above 40¢, '+Math.round(r.tl)+'s left.':'Because: '+r.vwhy.join(' · ');
+ const lv=r.v15===undefined?'—':r.v15<.0012*K[focus]?'Low':r.v15<.003*K[focus]?'Moderate':'High',v=$('vol');
+ v.textContent=lv;v.style.color=lv==='Low'?'var(--g)':lv==='High'?'var(--r)':lv==='Moderate'?'var(--am)':'';
+ $('acc').textContent=r.acc===undefined?'—':r.acc.toFixed(2)+'×';$('jmp').textContent=r.jump===undefined?'—':Math.round(r.jump*100)+'%';
+ $('er').textContent=r.er===undefined?'—':r.er.toFixed(2);$('score').textContent=r.st==='UNRELIABLE'?'—':Math.round(r.score)+'/100';
+ let b=0,s=0;f.tr.forEach(x=>x[2]?s+=x[1]:b+=x[1]);const im=b+s?(b-s)/(b+s):null;
+ const ob=f.mk&&f.bk[f.mk.up]&&f.bk[f.mk.dn]?obi(f.bk[f.mk.up]).toFixed(2)+' / '+obi(f.bk[f.mk.dn]).toFixed(2):'—';
+ $('micro').textContent='Trade imbalance 1m: '+(im==null?'—':(im>=0?'+':'')+im.toFixed(2))+' · Book imbalance YES/NO: '+ob+' · Spread YES/NO: '+(r.U&&r.D?c1(r.U.sp)+' / '+c1(r.D.sp):'—')+' · Depth (weaker side): '+(r.dp===undefined?'—':'$'+Math.round(r.dp))+' · Round max spread: '+c1(f.maxSp||null)+' · Price coverage: '+Math.round(r.cov*100)+'%';
+ const bnOk=Object.values(A).every(a=>a.p&&now-a.t<STALE_BN),pmOk=Object.values(A).every(a=>a.mk&&mid(a.bk[a.mk.up])&&mid(a.bk[a.mk.dn])&&now-a.pt<STALE_PM);
+ $('mode').textContent='Binance '+(bnOk?'✓':'✗')+' · Polymarket '+(pmOk?'✓':'✗');$('fd').style.background=bnOk&&pmOk?'var(--g)':'var(--r)';
+ $('rd').textContent=new Date(st*1000).toISOString().slice(11,16);const t=Math.max(0,Math.round(st+900-now/1000));$('tl').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 }
 function step(){
- tick++;
- if(mode==='sim'){const t=T0+W+tick,r=regime();if(tick%60===0)for(const s in A)A[s].dir=Math.random()<.5?-1:1;for(const s in A)push(A[s],feed(A[s],r),t)}
- else{const now=Math.floor(Date.now()/1000);for(const s in A)liveSample(A[s],now)}
- render();
+ if(curSt()!==st){initRound();if(pmWs)pmWs.close()}
+ const now=Date.now();for(const s in A)sample(A[s],now);render();
 }
-document.querySelectorAll('.ctl button,#scl').forEach(x=>x.style.display='none');
-binance();poly();render();setInterval(step,1000);
-setTimeout(()=>{if(mode==='live'&&!A.BTC.px.length)toSim('live feed unavailable')},12000);
+initRound();binance();poly();render();setInterval(step,1000);
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{focus=b.dataset.a;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render()});
-document.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{scen=b.dataset.s;tick=0;document.querySelectorAll('.ctl button').forEach(x=>x.classList.toggle('on',x===b))});
 window.addEventListener('resize',()=>{for(const s in A)A[s].chart.applyOptions({width:$(s+'ch').clientWidth})});
 </script>
 </body>
